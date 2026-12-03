@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>BankX | Banking & Financial Analysis</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><span></span></div>
+            <div class="brand-name">
+                <h2>BankX</h2>
+                <span>FINANCIAL SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="main-nav">
+            <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-page="customers">Customers</a>
+            <a href="#" class="nav-link" data-page="accounts">Accounts</a>
+            <a href="#" class="nav-link" data-page="transactions">Transactions</a>
+            <a href="#" class="nav-link" data-page="transfer">Fund Transfer</a>
+            <a href="#" class="nav-link" data-page="fraud">Fraud Detection</a>
+            <a href="#" class="nav-link" data-page="analytics">Analytics</a>
+            <a href="#" class="nav-link" data-page="reports">Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div class="profile-info">
+                    <strong>Administrator</strong>
+                    <small>BankX Manager</small>
+                </div>
+            </div>
+            <div class="sidebar-caption">BankX Financial System · 2026</div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">BankX <span>/</span> <span id="breadcrumb-page">Dashboard</span></div>
+                <h1 id="page-title">Dashboard</h1>
+                <p id="page-subtitle">Your banking activity and financial overview.</p>
+            </div>
+
+            <button class="refresh-button" onclick="refreshCurrentPage()" title="Refresh current page">
+                <span>↻</span> Refresh
+            </button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard-page" class="page active-page">
+
+            <div class="dashboard-summary">
+                <div class="summary-item">
+                    <span class="summary-label">Current balance</span>
+                    <h2 id="total-balance">₹0.00</h2>
+                    <div class="summary-foot">
+                        <span class="summary-muted">Across all accounts</span>
+                        <span class="summary-dot"></span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 72%"></div>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-label">Total deposits</span>
+                    <h2 id="total-deposits">₹0.00</h2>
+                    <div class="summary-foot">
+                        <span class="summary-muted">Recorded deposits</span>
+                    </div>
+                    <div class="summary-link" onclick="showPage('transactions')">View transactions →</div>
+                </div>
+
+                <div class="summary-item">
+                    <span class="summary-label">Total transactions</span>
+                    <h2 id="total-transactions">0</h2>
+                    <div class="summary-foot">
+                        <span class="summary-muted">Recorded banking activity</span>
+                    </div>
+                    <div class="summary-link" onclick="showPage('transactions')">View activity →</div>
+                </div>
+            </div>
+
+            <div class="overview-strip">
+                <div class="overview-item">
+                    <span>Total customers</span>
+                    <strong id="total-customers">0</strong>
+                </div>
+                <div class="overview-item">
+                    <span>Total accounts</span>
+                    <strong id="total-accounts">0</strong>
+                </div>
+                <div class="overview-item">
+                    <span>Suspicious transactions</span>
+                    <strong id="suspicious-transactions">0</strong>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent transactions</h2>
+                    <p>Your latest banking activity</p>
+                </div>
+                <button class="text-button" onclick="showPage('transactions')">View all transactions →</button>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Reference</th>
+                                <th>Account</th>
+                                <th>Type</th>
+                                <th class="amount-cell">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-transactions">
+                            <tr><td colspan="5" class="empty">Loading transactions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dashboard-actions">
+                <button class="action-link" onclick="showPage('customers')">+ Add customer</button>
+                <button class="action-link" onclick="showPage('accounts')">+ Create account</button>
+                <button class="action-link" onclick="showPage('transactions')">Deposit / withdraw</button>
+                <button class="action-link" onclick="showPage('transfer')">Transfer funds →</button>
+            </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="customers-page" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Customer management</h2>
+                    <p>Register and manage BankX customers.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Add a customer</h3>
+                        <p>Enter the customer's personal details.</p>
+                    </div>
+                </div>
+
+                <form id="customer-form" class="form-grid">
+                    <div>
+                        <label>Full name</label>
+                        <input name="name" type="text" required minlength="3" placeholder="Enter full name">
+                    </div>
+                    <div>
+                        <label>Email address</label>
+                        <input name="email" type="email" required placeholder="name@example.com">
+                    </div>
+                    <div>
+                        <label>Phone number</label>
+                        <input name="phone" type="text" required minlength="10" maxlength="15" placeholder="Phone number">
+                    </div>
+                    <div>
+                        <label>Address</label>
+                        <input name="address" type="text" required minlength="5" placeholder="Customer address">
+                    </div>
+                    <div class="form-submit">
+                        <button class="primary-button" type="submit">Add customer</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Registered customers</h3>
+                        <p>Customer directory</p>
+                    </div>
+                    <button class="text-button" onclick="loadCustomers()">Refresh ↻</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customers-table">
+                            <tr><td colspan="5" class="empty">Loading customers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACCOUNTS -->
+        <section id="accounts-page" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Account management</h2>
+                    <p>Create and review customer bank accounts.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Create bank account</h3>
+                        <p>Open an account for a registered customer.</p>
+                    </div>
+                </div>
+
+                <form id="account-form" class="form-grid">
+                    <div>
+                        <label>Customer ID</label>
+                        <input name="customer_id" type="number" min="1" placeholder="Enter customer ID" required>
+                    </div>
+                    <div>
+                        <label>Account type</label>
+                        <select name="account_type" required>
+                            <option value="Savings">Savings Account</option>
+                            <option value="Current">Current Account</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Initial deposit (₹)</label>
+                        <input name="initial_deposit" type="number" min="0" step="0.01" value="0" required>
+                    </div>
+                    <div class="form-submit">
+                        <button class="primary-button" type="submit">Create account</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Bank accounts</h3>
+                        <p>All registered accounts</p>
+                    </div>
+                    <button class="text-button" onclick="loadAccounts()">Refresh ↻</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Account number</th>
+                                <th>Customer name</th>
+                                <th>Customer ID</th>
+                                <th>Account type</th>
+                                <th class="amount-cell">Balance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accounts-table">
+                            <tr><td colspan="6" class="empty">Loading accounts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSACTIONS -->
+        <section id="transactions-page" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Transactions</h2>
+                    <p>Manage deposits, withdrawals and transaction history.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Deposit or withdraw</h3>
+                        <p>Submit a transaction for a bank account.</p>
+                    </div>
+                </div>
+
+                <form id="transaction-form" class="form-grid">
+                    <div>
+                        <label>Account number</label>
+                        <input name="account_number" required placeholder="Enter account number">
+                    </div>
+                    <div>
+                        <label>Transaction type</label>
+                        <select name="transaction_type">
+                            <option value="deposit">Deposit</option>
+                            <option value="withdrawal">Withdrawal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Amount (₹)</label>
+                        <input name="amount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+                    </div>
+                    <div>
+                        <label>Description</label>
+                        <input name="description" maxlength="250" placeholder="Transaction description">
+                    </div>
+                    <div class="form-submit">
+                        <button class="primary-button" type="submit">Submit transaction</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Transaction history</h3>
+                        <p id="transaction-count">All recorded banking activity</p>
+                    </div>
+                    <button class="text-button" onclick="loadTransactions()">Refresh ↻</button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="search-field">
+                        <input id="transaction-search" type="search" placeholder="Search reference, account or description">
+                    </div>
+                    <div class="filter-field">
+                        <label for="transaction-from">From</label>
+                        <input id="transaction-from" type="date">
+                    </div>
+                    <div class="filter-field">
+                        <label for="transaction-to">To</label>
+                        <input id="transaction-to" type="date">
+                    </div>
+                    <div class="filter-field">
+                        <label for="transaction-type-filter">Type</label>
+                        <select id="transaction-type-filter">
+                            <option value="">All types</option>
+                            <option value="deposit">Deposits</option>
+                            <option value="withdrawal">Withdrawals</option>
+                            <option value="transfer">Transfers</option>
+                        </select>
+                    </div>
+                    <button class="text-button export-button" id="export-transactions" type="button">Export CSV →</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Reference</th>
+                                <th>Account</th>
+                                <th>Related account</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th class="amount-cell">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-table">
+                            <tr><td colspan="7" class="empty">Loading transactions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUND TRANSFER -->
+        <section id="transfer-page" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Fund transfer</h2>
+                    <p>Move money securely between BankX accounts.</p>
+                </div>
+            </div>
+
+            <div class="panel transfer-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Transfer funds</h3>
+                        <p>Enter the sender, receiver and transfer amount.</p>
+                    </div>
+                </div>
+
+                <form id="transfer-form" class="form-grid">
+                    <div>
+                        <label>From account</label>
+                        <input name="from_account" required placeholder="Sender account number">
+                    </div>
+                    <div>
+                        <label>To account</label>
+                        <input name="to_account" required placeholder="Receiver account number">
+                    </div>
+                    <div>
+                        <label>Transfer amount (₹)</label>
+                        <input name="amount" type="number" min="0.01" step="0.01" required placeholder="Enter amount">
+                    </div>
+                    <div>
+                        <label>Description</label>
+                        <input name="description" maxlength="250" placeholder="Transfer description">
+                    </div>
+                    <div class="form-submit">
+                        <button class="primary-button" type="submit">Transfer funds →</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Transfer information</h3>
+                        <p>Transfer confirmation and reference details.</p>
+                    </div>
+                </div>
+                <div id="transfer-result" class="notice">Complete a transfer to view its details here.</div>
+            </div>
+        </section>
+
+        <!-- FRAUD DETECTION -->
+        <section id="fraud-page" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Fraud detection</h2>
+                    <p>Review transactions flagged by the monitoring system.</p>
+                </div>
+                <button class="text-button" onclick="loadFraud()">Refresh ↻</button>
+            </div>
+
+            <div class="panel">
+                <div id="fraud-summary" class="notice">Loading fraud detection data...</div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Account</th>
+                                <th class="amount-cell">Amount</th>
+                                <th>Reason</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fraud-table">
+                            <tr><td colspan="5" class="empty">Loading fraud alerts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics-page" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Financial analytics</h2>
+                    <p>Explore transaction patterns and financial performance.</p>
+                </div>
+                <button class="text-button" onclick="loadAnalytics()">Refresh ↻</button>
+            </div>
+
+            <div class="panel">
+                <div id="analytics-message" class="notice">Load financial analytics.</div>
+
+                <div class="stats-grid analytics-stats">
+                    <div class="stat-card">
+                        <span>Total transactions</span>
+                        <h2 id="analytics-transactions">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total deposits</span>
+                        <h2 id="analytics-deposits">₹0.00</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total withdrawals</span>
+                        <h2 id="analytics-withdrawals">₹0.00</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total transfers</span>
+                        <h2 id="analytics-transfers">₹0.00</h2>
+                    </div>
+                </div>
+
+                <div class="analytics-controls">
+                    <label for="analytics-period">Analysis period</label>
+                    <select id="analytics-period">
+                        <option value="daily">Daily</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="analytics-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports-page" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Reports</h2>
+                    <p>Generate account statements and financial summaries.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Account statements</h3>
+                        <p>Generate a statement for an individual account.</p>
+                    </div>
+                </div>
+
+                <form id="statement-form" class="form-grid statement-form">
+                    <div>
+                        <label>Account number</label>
+                        <input name="account_number" required placeholder="Enter account number">
+                    </div>
+                    <div class="form-submit">
+                        <button class="primary-button" type="submit">Generate statement</button>
+                    </div>
+                </form>
+
+                <div id="statement-output"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Financial summary</h3>
+                        <p>Overall banking performance and totals.</p>
+                    </div>
+                    <button class="text-button" onclick="loadSummary()">Refresh ↻</button>
+                </div>
+
+                <pre id="summary-output" class="summary-output">Click refresh to load the financial summary.</pre>
+            </div>
+        </section>
+
+        <footer>© 2026 BankX Financial System. Academic project demonstration.</footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
